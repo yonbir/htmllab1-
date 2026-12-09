@@ -1,11 +1,4 @@
-/* =========================================================
-   PERSONAL PROFILE WEBSITE - EXTERNAL STYLESHEET
-   Concepts used: variables, box model, floats, positioning,
-   Flexbox, Grid, typography and responsive media queries.
-   ========================================================= */
 
-
-/* 1. CSS VARIABLES: reusable colors, fonts and spacing */
 :root {
     --color-background: #0b1120; 
     --color-surface: #1e293b;
@@ -27,7 +20,6 @@
 }
 
 
-/* 2. BOX MODEL: predictable element sizing and page spacing */
 * {
     box-sizing: border-box;
 }
@@ -106,8 +98,6 @@ hr {
     border-top: 1px solid var(--color-border);
 }
 
-
-/* 3. TYPOGRAPHY, COLOR AND LINK STATES */
 a {
     color: #38bdf8;
     font-weight: bold;
@@ -132,10 +122,6 @@ small {
     color: var(--color-muted);
 }
 
-
-/* 4. FLOAT AND CLEARFIX
-   The profile image floats to the right of the header content.
-   The clearfix makes the header contain its floated image. */
 .clearfix::after {
     content: "";
     display: table;
@@ -149,8 +135,6 @@ small {
     text-align: left;
 }
 
-/* The image is first in the header so the heading and subtitles
-   flow beside it on the left while the image stays on the right. */
 .site-header img {
     float: right;
     width: 160px;
@@ -161,7 +145,6 @@ small {
     object-fit: cover;
 }
 
-/* Header text uses the full space left beside the floated image. */
 .site-header h1,
 .site-header #head,
 .site-header #head2 {
@@ -193,8 +176,6 @@ small {
     border-radius: var(--radius-small);
 }
 
-
-/* 5. POSITION: keep the navigation available while scrolling */
 .site-nav {
     position: sticky;
     top: 0;
@@ -222,8 +203,6 @@ small {
     color: var(--color-accent);
 }
 
-
-/* 6. FLEXBOX: align navigation links and form buttons */
 .nav-list {
     display: flex;
     flex-wrap: wrap;
@@ -239,8 +218,6 @@ small {
     align-items: center;
 }
 
-
-/* 7. CSS GRID: arrange groups of related content in columns */
 .goal-grid,
 .interests-grid,
 .values-grid,
@@ -278,8 +255,6 @@ small {
     background-color: var(--color-surface);
 }
 
-
-/* Tables: retain the original HTML tables and style their cells */
 .data-table {
     width: 100%;
     margin: var(--space-medium) 0;
@@ -328,8 +303,6 @@ video {
     max-width: 560px;
 }
 
-
-/* Contact form: consistent fields, borders and spacing */
 .contact-form {
     max-width: 760px;
 }
@@ -388,8 +361,6 @@ video {
     border-color: var(--color-accent);
 }
 
-
-/* Footer */
 body > footer,
 main + footer {
     padding: var(--space-medium) 5%;
@@ -408,8 +379,6 @@ main + footer a {
     color: #7dd3fc;
 }
 
-
-/* 8. RESPONSIVE DESIGN: stack columns and floats on small screens */
 @media (max-width: 700px) {
     main {
         width: 92%;
@@ -517,8 +486,6 @@ main + footer a {
 .site-nav a.active {
     color: var(--color-accent);
 }
-
-/* The page's existing lists are arranged as simple content grids. */
 #about .interests-grid,
 #about .values-grid,
 #home .goal-grid,
