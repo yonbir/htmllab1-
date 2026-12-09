@@ -7,7 +7,7 @@
 
 /* 1. CSS VARIABLES: reusable colors, fonts and spacing */
 :root {
-    --color-background: #0b1120;
+    --color-background: #0b1120; 
     --color-surface: #1e293b;
     --color-dark: #070d19;
     --color-text: #e2e8f0;
