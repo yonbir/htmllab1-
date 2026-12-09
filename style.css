@@ -1,45 +1,487 @@
+/* =========================================================
+   PERSONAL PROFILE WEBSITE - EXTERNAL STYLESHEET
+   Concepts used: variables, box model, floats, positioning,
+   Flexbox, Grid, typography and responsive media queries.
+   ========================================================= */
+
+
+/* 1. CSS VARIABLES: reusable colors, fonts and spacing */
+:root {
+    --color-background: #f5f2eb;
+    --color-surface: #ffffff;
+    --color-dark: #20201f;
+    --color-text: #292825;
+    --color-muted: #77736b;
+    --color-accent: #f15a3b;
+    --color-border: #ded9cf;
+
+    --font-main: Arial, Helvetica, sans-serif;
+    --font-heading: "Trebuchet MS", Arial, sans-serif;
+
+    --space-small: 10px;
+    --space-medium: 20px;
+    --space-large: 40px;
+
+    --radius-small: 5px;
+    --radius-medium: 10px;
+}
+
+
+/* 2. BOX MODEL: predictable element sizing and page spacing */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
-    font-family: Arial;
-    line-height: 1.6;
-    color: #913030;
-    background-color: #706969;
     margin: 0;
     padding: 0;
-}
-header {
-    background-color: #0b1e31;
-    color: rgb(53, 35, 35);
-    text-align: center;
-    padding: 20px;
-}
-header nav ul {
-    list-style: none;   
-    padding: 0;
-}
-header nav li {
-    display: inline;
-    margin: 0 10px;
-}
-header nav a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-}
-h1 {
- font-family: 'Gill Sans';
- color: aliceblue;
-}
-#head {
-font-family: 'Gill Sans';
- color: aliceblue;
-}
-#head2 {
- font-family: 'Gill Sans';
- color: aliceblue;
-}
-img {
-    margin: 20px auto;
-    border-radius: 50%;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.6;
 }
 
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--space-large) 0;
+}
+
+section {
+    margin: 0 0 var(--space-large);
+    padding: var(--space-medium) 0;
+}
+
+h1, h2, h3, h4 {
+    color: var(--color-dark);
+    font-family: var(--font-heading);
+    line-height: 1.2;
+}
+
+h1 {
+    margin: 0 0 var(--space-small);
+    font-size: 2.2rem;
+}
+
+h2 {
+    margin-top: 0;
+    padding-bottom: var(--space-small);
+    border-bottom: 2px solid var(--color-border);
+    font-size: 1.8rem;
+}
+
+h3 {
+    margin-top: var(--space-large);
+    font-size: 1.3rem;
+}
+
+p, li {
+    max-width: 75ch;
+}
+
+ul, ol {
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+blockquote {
+    margin: var(--space-medium) 0;
+    padding: var(--space-medium);
+    border-left: 4px solid var(--color-accent);
+    background-color: #ebe6dc;
+    font-size: 1.1rem;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* 3. TYPOGRAPHY, COLOR AND LINK STATES */
+a {
+    color: #b83f29;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+a:active {
+    color: var(--color-dark);
+}
+
+a:focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+small {
+    color: var(--color-muted);
+}
+
+
+/* 4. FLOAT AND CLEARFIX
+   The profile image floats to the right of the header content.
+   The clearfix makes the header contain its floated image. */
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.site-header {
+    padding: var(--space-medium) 5%;
+    background-color: var(--color-dark);
+    color: white;
+    text-align: center;
+}
+
+.site-header h1,
+.site-header #head,
+.site-header #head2 {
+    color: white;
+}
+
+.site-header #head {
+    margin: 5px 0;
+    font-size: 1.1rem;
+}
+
+.site-header #head2 {
+    margin-top: 0;
+    color: #e7cfc7;
+    font-size: 0.9rem;
+}
+
+.profile-image {
+    float: right;
+    width: 160px;
+    height: 160px;
+    margin: 0 0 var(--space-medium) var(--space-medium);
+    border: 4px solid var(--color-accent);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.project-image {
+    float: left;
+    width: 40%;
+    max-width: 400px;
+    height: auto;
+    margin: 0 var(--space-medium) var(--space-medium) 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+
+/* 5. POSITION: keep the navigation available while scrolling */
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    clear: both;
+    margin: var(--space-medium) -5% -20px;
+    padding: 12px 5%;
+    background-color: #292825;
+}
+
+.site-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-nav a {
+    display: block;
+    padding: 8px 10px;
+    color: white;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    color: var(--color-accent);
+}
+
+
+/* 6. FLEXBOX: align navigation links and form buttons */
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 5px 12px;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-small);
+    align-items: center;
+}
+
+
+/* 7. CSS GRID: arrange groups of related content in columns */
+.goal-grid,
+.interests-grid,
+.values-grid,
+.learning-grid,
+.plan-grid,
+.resource-grid,
+.achievement-grid,
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-medium);
+    padding: 0;
+    list-style-position: inside;
+}
+
+.achievement-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.resource-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.goal-grid li,
+.interests-grid li,
+.values-grid li,
+.learning-grid li,
+.plan-grid li,
+.resource-grid li,
+.achievement-grid li,
+.topic-grid li {
+    padding: var(--space-medium);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: var(--color-surface);
+}
+
+
+/* Tables: retain the original HTML tables and style their cells */
+.data-table {
+    width: 100%;
+    margin: var(--space-medium) 0;
+    border-collapse: collapse;
+    background-color: var(--color-surface);
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    text-align: left;
+}
+
+.data-table th {
+    background-color: var(--color-dark);
+    color: white;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: #eeeae2;
+}
+
+
+/* Media elements: keep audio, video and embedded content in bounds */
+audio {
+    width: 100%;
+    max-width: 550px;
+    margin: var(--space-small) 0;
+}
+
+video,
+iframe,
+.media-frame {
+    max-width: 100%;
+    border: 0;
+    border-radius: var(--radius-small);
+}
+
+video {
+    height: auto;
+}
+
+.media-frame {
+    width: 100%;
+    max-width: 560px;
+}
+
+
+/* Contact form: consistent fields, borders and spacing */
+.contact-form {
+    max-width: 760px;
+}
+
+.contact-form fieldset {
+    margin: 0 0 var(--space-medium);
+    padding: var(--space-medium);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: var(--color-surface);
+}
+
+.contact-form legend {
+    padding: 0 8px;
+    color: #b83f29;
+    font-weight: bold;
+}
+
+.contact-form label {
+    font-weight: bold;
+}
+
+.contact-form input:not([type="radio"]):not([type="checkbox"]):not([type="color"]):not([type="range"]),
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 5px;
+    padding: 10px;
+    border: 1px solid #c9c3b9;
+    border-radius: var(--radius-small);
+    background-color: white;
+    color: var(--color-text);
+    font: inherit;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: 2px solid var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.contact-form button {
+    padding: 11px 18px;
+    border: 1px solid var(--color-dark);
+    border-radius: var(--radius-small);
+    background-color: var(--color-dark);
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+
+/* Footer */
+body > footer,
+main + footer {
+    padding: var(--space-medium) 5%;
+    background-color: var(--color-dark);
+    color: white;
+    text-align: center;
+}
+
+body > footer p,
+main + footer p {
+    margin: 5px 0;
+}
+
+body > footer a,
+main + footer a {
+    color: #ff9b82;
+}
+
+
+/* 8. RESPONSIVE DESIGN: stack columns and floats on small screens */
+@media (max-width: 700px) {
+    main {
+        width: 92%;
+        padding: var(--space-medium) 0;
+    }
+
+    .site-header {
+        padding: var(--space-medium);
+    }
+
+    .profile-image {
+        float: none;
+        display: block;
+        width: 135px;
+        height: 135px;
+        margin: var(--space-medium) auto;
+    }
+
+    .project-image {
+        float: none;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: var(--space-medium) 0;
+    }
+
+    .site-nav {
+        margin-right: -20px;
+        margin-left: -20px;
+        padding: 10px;
+    }
+
+    .nav-list {
+        gap: 3px;
+    }
+
+    .nav-list li {
+        margin: 0;
+    }
+
+    .goal-grid,
+    .interests-grid,
+    .values-grid,
+    .learning-grid,
+    .plan-grid,
+    .resource-grid,
+    .achievement-grid,
+    .topic-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .data-table {
+        font-size: 0.9rem;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 8px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 420px) {
+    body {
+        font-size: 14px;
+    }
+
+    .nav-list {
+        flex-direction: column;
+    }
+
+    .contact-form fieldset {
+        padding: 12px;
+    }
+}
