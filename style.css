@@ -485,3 +485,78 @@ main + footer a {
         padding: 12px;
     }
 }
+
+
+/* Apply the float layouts directly to the existing HTML images.
+   This keeps the original image elements and their attributes intact. */
+.site-header img {
+    float: right;
+    width: 160px;
+    height: 160px;
+    margin: 0 0 20px 20px;
+    border: 4px solid var(--color-accent);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#projects img {
+    float: left;
+    width: 40%;
+    max-width: 400px;
+    height: auto;
+    margin: 0 20px 20px 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+
+/* Navigation list and selected page link */
+.site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 5px 12px;
+}
+
+.site-nav a.active {
+    color: var(--color-accent);
+}
+
+/* The page's existing lists are arranged as simple content grids. */
+#about .interests-grid,
+#about .values-grid,
+#home .goal-grid,
+#skills .learning-grid,
+#skills .plan-grid,
+#skills .resource-grid,
+#projects .achievement-grid,
+#media .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 0;
+    list-style-position: inside;
+}
+
+@media (max-width: 700px) {
+    .site-header img,
+    #projects img {
+        float: none;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        margin: 20px auto;
+    }
+
+    #about .interests-grid,
+    #about .values-grid,
+    #home .goal-grid,
+    #skills .learning-grid,
+    #skills .plan-grid,
+    #skills .resource-grid,
+    #projects .achievement-grid,
+    #media .topic-grid {
+        grid-template-columns: 1fr;
+    }
+}
