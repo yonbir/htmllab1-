@@ -420,7 +420,7 @@ main + footer a {
         padding: var(--space-medium);
     }
 
-    .site-header img {
+    #top img {
         float: none;
         display: block;
         width: 135px;
